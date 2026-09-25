@@ -1,4 +1,9 @@
-import {cart, removeFromCart} from '../data/cart.js';
+import {
+  cart, 
+  removeFromCart, 
+  calculateCartQuantity,
+  updateCartQuantity
+} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 
@@ -108,5 +113,19 @@ document.querySelectorAll('.js-delete-link')
         `.js-cart-item-container-${productId}`
       );  
       container.remove();
+
+      paymentItems();
     });
   });
+
+function paymentItems() {
+  const checkoutItems = document.querySelector('.js-checkout');
+  checkoutItems.innerHTML = `${calculateCartQuantity()} items`;
+
+  const paymentItems = document.querySelector('.js-payment-items');
+  paymentItems.innerHTML = `Items (${calculateCartQuantity()}):`;
+}
+paymentItems();
+
+
+
