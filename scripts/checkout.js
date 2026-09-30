@@ -2,7 +2,7 @@ import {
   cart, 
   removeFromCart, 
   calculateCartQuantity,
-  updateCartQuantity
+  updateProductQuantity,
 } from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
@@ -40,10 +40,13 @@ cartSummaryHTML += `
     </div>
     <div class="product-quantity">
       <span>
-      Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+      Quantity: <span class="quantity-label js-quantity-label">${cartItem.quantity}</span>
+      <input type="number" min="1" class="quantity-input js-quantity-input">
       </span>
-      <span class="update-quantity-link link-primary">
+      <span class="update-quantity-link link-primary js-update-quantity-link" data-product-id="${matchingProduct.id}">
       Update
+      </span>
+      <span class="save-quantity-link link-primary js-save-quantity-link" data-product-id="${matchingProduct.id}">Save
       </span>
       <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
       Delete
@@ -113,7 +116,6 @@ document.querySelectorAll('.js-delete-link')
         `.js-cart-item-container-${productId}`
       );  
       container.remove();
-
       paymentItems();
     });
   });
@@ -128,4 +130,41 @@ function paymentItems() {
 paymentItems();
 
 
+const updateLinks = document.querySelectorAll('.js-update-quantity-link');
 
+updateLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    const productId = link.dataset.productId;
+    const container = document.querySelector(`.js-cart-item-container-${productId}`);
+
+    container.classList.add('is-editing-quantity');
+
+    const quantityLabel = container.querySelector('.js-quantity-label');
+    const quantityInput = container.querySelector('.js-quantity-input')
+    quantityInput.value = quantityLabel.innerText;
+
+    quantityInput.onkeydown = (event) => {
+      if (event.key === 'Enter') {
+        container.querySelector('.js-save-quantity-link').click();
+      }
+    }
+
+
+    container.querySelector('.js-save-quantity-link').onclick = () => {
+
+      const newQuantity = Number(quantityInput.value);
+      
+      if (!Number.isInteger(newQuantity) || newQuantity < 1 || newQuantity >= 1000) {
+        alert('Quantity must be a whole number from 1 to 999');
+        return;
+      }
+
+      container.classList.remove('is-editing-quantity');
+      quantityLabel.innerText = newQuantity;
+
+      updateProductQuantity(productId, newQuantity);
+      paymentItems();
+    }
+
+  });
+});
