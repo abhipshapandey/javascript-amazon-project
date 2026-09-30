@@ -31,7 +31,6 @@ export function addToCart(productId, quantity) {
       quantity
     });
   }
-  console.log(quantity);
 
   saveToStorage();
 }
@@ -48,14 +47,6 @@ export function removeFromCart(productId) {
   cart = newCart;
 
   saveToStorage();
-}
-
-function paymentItems2() {
-    const checkoutItems = document.querySelector('.js-checkout');
-    checkoutItems.innerHTML = `${calculateCartQuantity()} items`;
-
-    const paymentItems = document.querySelector('.js-payment-items');
-    paymentItems.innerHTML = `Items (${calculateCartQuantity()}):`;
 }
 
 export function calculateCartQuantity() {
@@ -83,4 +74,3 @@ export function updateProductQuantity(productId, newQuantity) {
   });
   saveToStorage();
 }
-

@@ -656,5 +656,34 @@ export const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "id1",
+    image: "images/products/backpack.jpg",
+    name: "Black Backpack - Many Compartments",
+    rating: {
+      stars: 4.5,
+      count: 189
+    },
+    priceCents: 2109,
+    keywords: [
+      "bags",
+      "pack",
+      "knapsack"
+    ]
+  },
+  {
+    id: "id2",
+    image: "images/products/umbrella.jpg",
+    name: "Large Green Umbrella - Shield For 2",
+    rating: {
+      stars: 4.0,
+      count: 267
+    },
+    priceCents: 1089,
+    keywords: [
+      "sunshade",
+      "rain guard"
+    ]
   }
 ];
