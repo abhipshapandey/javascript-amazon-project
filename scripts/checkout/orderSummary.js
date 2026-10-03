@@ -5,14 +5,12 @@ import {
   updateProductQuantity,
   updateDeliveryOption
 } from '../../data/cart.js';
-import {products} from '../../data/products.js';
-import {formatCurrency} from '../utils/money.js';
+import {products, getProduct} from '../../data/products.js';
+import formatCurrency from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
-const today = dayjs();
-const deliveryDate = today.add(7, 'days');
-console.log(deliveryDate.format('dddd, MMMM D'));
 
 export function renderOrderSummary() {
 
@@ -21,23 +19,11 @@ export function renderOrderSummary() {
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
-    let matchingProduct;
-
-    products.forEach((product) => {
-      if (product.id === productId) {
-        matchingProduct = product;
-      }
-    });
+    const matchingProduct = getProduct(productId);
 
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    let deliveryOption;
-
-    deliveryOptions.forEach((option) => {
-      if (option.id === deliveryOptionId) {
-        deliveryOption = option;
-      }
-    });
+    let deliveryOption = getDeliveryOption(deliveryOptionId);
 
     const today = dayjs();
     const deliveryDate = today.add(
@@ -145,19 +131,16 @@ export function renderOrderSummary() {
           `.js-cart-item-container-${productId}`
         );  
         container.remove();
-        paymentItems();
+        updateCheckout();
       });
     });
 
-  function paymentItems() {
-    const checkoutItems = document.querySelector('.js-checkout');
-    checkoutItems.innerHTML = `${calculateCartQuantity()} items`;
-
-    const paymentItems = document.querySelector('.js-payment-items');
-    paymentItems.innerHTML = `Items (${calculateCartQuantity()}):`;
+  function updateCheckout() {
+    document.querySelector('.js-checkout')
+      .innerHTML = `${calculateCartQuantity()} items`;
+    renderPaymentSummary();
   }
-  paymentItems();
-
+  updateCheckout();
 
   const updateLinks = document.querySelectorAll('.js-update-quantity-link');
 
@@ -192,7 +175,7 @@ export function renderOrderSummary() {
         quantityLabel.innerText = newQuantity;
 
         updateProductQuantity(productId, newQuantity);
-        paymentItems();
+        updateCheckout();
       }
 
     });
