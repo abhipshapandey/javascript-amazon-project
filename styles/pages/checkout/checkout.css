@@ -228,3 +228,10 @@
 .quantity-input {
   display: none;
 }
+
+.delivery-option-input:focus,
+.delivery-option-input:focus-visible {
+  outline: none;
+}
+
+
