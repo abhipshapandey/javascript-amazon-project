@@ -63,22 +63,8 @@ class Cart {
     this.saveToStorage();
   }
 
-  removeFromCart(productId) {
-    const newCart = [];
-
-    this.cartItems.forEach((cartItem) => {
-      if (cartItem.productId !== productId) {
-        newCart.push(cartItem);
-      }
-    });
-
-    this.cartItems = newCart;
-
-    this.saveToStorage();
-  }
-
   updateCartQuantity() {
-    const cartQuantity = calculateCartQuantity();
+    const cartQuantity = this.calculateCartQuantity();
 
     document.querySelector('.js-cart-quantity')
       .innerHTML = cartQuantity;
@@ -120,7 +106,7 @@ class Cart {
 
 }
 
-const cart = new Cart('cart-oop');
+export const cart = new Cart('cart-oop');
 const businessCart = new Cart('cart-business');
 
 console.log(cart);

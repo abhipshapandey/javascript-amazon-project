@@ -3,9 +3,9 @@ import {
   updateCartQuantity
 } from '../data/cart.js';
 import {products} from '../data/products.js';
-import formatCurrency from './utils/money.js';
+import {cart} from '../data/cart-class.js';
 
-updateCartQuantity();
+cart.updateCartQuantity();
 
 let productsHTML = '';
 
@@ -23,14 +23,14 @@ products.forEach((product) => {
 
       <div class="product-rating-container">
         <img class="product-rating-stars"
-          src="images/ratings/rating-${product.rating.stars*10}.png">
+          src="${product.getStarsUrl()}">
         <div class="product-rating-count link-primary">
           ${product.rating.count}
         </div>
       </div>
 
       <div class="product-price">
-        $${formatCurrency(product.priceCents)}
+        ${product.getPrice()}
       </div>
 
       <div class="product-quantity-container">
@@ -76,8 +76,8 @@ document.querySelectorAll('.js-add-to-cart')
       const selectQuantityEl = document.querySelector(`.js-quantity-selector-${productId}`);
       const quantity = Number(selectQuantityEl.value);
 
-      addToCart(productId, quantity);
-      updateCartQuantity();
+      cart.addToCart(productId, quantity);
+      cart.updateCartQuantity();
 
       const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
       addedMessage.classList.add('added-to-cart-visible');
