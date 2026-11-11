@@ -20,6 +20,7 @@ class Cart {
         quantity: 1,
         deliveryOptionId: '2'
       }];
+      this.saveToStorage();
     } 
   }
 
@@ -99,6 +100,10 @@ class Cart {
       }
     });
 
+    if (!matchingItem) {
+      return;
+    }
+
     matchingItem.deliveryOptionId = deliveryOptionId;
 
     this.saveToStorage();
@@ -107,4 +112,4 @@ class Cart {
 }
 
 export const cart = new Cart('cart-oop');
-const businessCart = new Cart('cart-business');
+// const businessCart = new Cart('cart-business');
