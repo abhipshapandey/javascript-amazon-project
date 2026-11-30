@@ -1,20 +1,42 @@
-/*
-import {
-  addToCart, 
-  updateCartQuantity
-} from '../data/cart.js';
- */
-import {products, loadProducts} from '../data/products.js';
+import {products, loadProductsFetch} from '../data/products.js';
 import {cart} from '../data/cart-class.js';
+import {setupSearch} from './utils/search.js';
 
-loadProducts(renderProductsGrid);
+setupSearch();
+loadProductsFetch().then(renderProductsGrid);
 
 function renderProductsGrid() {
   cart.updateCartQuantity();
 
+  const search = (new URL(window.location.href).searchParams.get('search') || '').trim();
+  const searchBar = document.querySelector('.search-bar');
+  if (searchBar) {
+    searchBar.value = search;
+  }
+
+  let filteredProducts = products;
+
+  if (search) {
+    const term = search.toLowerCase();
+
+    filteredProducts = products.filter((product) => {
+      const nameMatch = product.name.toLowerCase().includes(term);
+      const keywordMatch = product.keywords.some(
+        (keyword) => keyword.toLowerCase().includes(term)
+      );
+      return nameMatch || keywordMatch;
+    });
+  }
+
+  if (filteredProducts.length === 0) {
+    document.querySelector('.js-products-grid').innerHTML =
+      `<div class="no-results">No products matched your search.</div>`;
+    return;
+  }
+
   let productsHTML = '';
 
-  products.forEach((product) => {
+  filteredProducts.forEach((product) => {
     productsHTML += `
       <div class="product-container">
         <div class="product-image-container">

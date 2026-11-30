@@ -2,8 +2,11 @@ export const orders = JSON.parse(localStorage.getItem('orders')) || [];
 
 export function addOrder(order) {
   orders.unshift(order);
-  //this will add recent orders in the front of the array
   saveToStorage();
+}
+
+export function getOrder(orderId) {
+  return orders.find((order) => order.id === orderId);
 }
 
 function saveToStorage() {

@@ -14,9 +14,13 @@ export function renderOrderSummary() {
 
     const matchingProduct = getProduct(productId);
 
+    if (!matchingProduct) {
+      return;
+    }
+
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    let deliveryOption = getDeliveryOption(deliveryOptionId);
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
 
     const dateString = calculateDeliveryDate(deliveryOption);
 
@@ -102,7 +106,7 @@ export function renderOrderSummary() {
   }
 
   document.querySelector('.js-order-summary')
-    .innerHTML = cartSummaryHTML;
+    .innerHTML = cartSummaryHTML || '<div>Your cart is empty.</div>';
 
   document.querySelectorAll('.js-delete-link')
     .forEach((link) => {

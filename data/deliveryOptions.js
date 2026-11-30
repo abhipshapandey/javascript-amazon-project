@@ -32,11 +32,11 @@ export function calculateDeliveryDate(deliveryOption) {
   let remainingDays = deliveryOption.deliveryDays;
 
   while (remainingDays > 0) {
-    deliveryDate = deliveryDate.add(1,'days');
+    deliveryDate = deliveryDate.add(1, 'days');
 
-    if (deliveryDate.format('dddd') === 'Saturday' || deliveryDate.format('dddd') === 'Sunday') {
-    }
-    else {
+    const day = deliveryDate.format('dddd');
+
+    if (day !== 'Saturday' && day !== 'Sunday') {
       remainingDays -= 1;
     }
   }

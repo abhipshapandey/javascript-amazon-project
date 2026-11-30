@@ -5,7 +5,7 @@ export function renderCheckoutHeader() {
 
   const checkoutHeaderHTML = `
     Checkout (<a class="return-to-home-link js-checkout"
-    href="amazon.html">${cartQuantity} items</a>)
+    href="amazon.html">${cartQuantity} ${cartQuantity === 1 ? 'item' : 'items'}</a>)
   `;
   document.querySelector('.js-checkout-header')
     .innerHTML = checkoutHeaderHTML;

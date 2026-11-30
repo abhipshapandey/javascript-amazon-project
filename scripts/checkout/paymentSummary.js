@@ -10,6 +10,11 @@ export function renderPaymentSummary() {
 
   cart.cartItems.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
+
+    if (!product) {
+      return;
+    }
+
     productPriceCents += product.priceCents * cartItem.quantity
 
     const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
@@ -17,7 +22,7 @@ export function renderPaymentSummary() {
   });
 
   const totalBeforeTaxCents =productPriceCents + shippingPriceCents;
-  const taxCents = totalBeforeTaxCents * 0.1;
+  const taxCents = Math.round(totalBeforeTaxCents * 0.1);
   const totalCents = totalBeforeTaxCents + taxCents;
 
   const paymentSummaryHTML = `
@@ -71,26 +76,36 @@ export function renderPaymentSummary() {
     .innerHTML = paymentSummaryHTML;
 
   document.querySelector('.js-place-order')
-    .addEventListener('click', async() => {
-      try {
-        const response = await fetch('https://supersimplebackend.dev/orders', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            cart: cart
-          })
-        });
+  .addEventListener('click', async () => {
+    if (cart.cartItems.length === 0) {
+      alert('Your cart is empty.');
+      return;
+    }
 
-        const order = await response.json()
-        addOrder(order);
+    try {
+      const response = await fetch('https://supersimplebackend.dev/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          cart: cart.cartItems
+        })
+      });
 
-      } catch (error) {
-        console.log('Unexpected error. Try again later.');
+      if (!response.ok) {
+        throw new Error('Order request failed');
       }
 
-      window.location.href = 'orders.html '
-      // here the current page is checkout.html since it is running the checkout page. orders.html is just a file path
-    });
+      const order = await response.json();
+      addOrder(order);
+      cart.resetCart();
+    } catch (error) {
+      console.log('Unexpected error. Try again later.');
+      alert('Something went wrong placing your order. Please try again.');
+      return;
+    }
+
+    window.location.href = 'orders.html';
+  });
 }
