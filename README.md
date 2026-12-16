@@ -97,30 +97,6 @@ javascript-amazon-project/
 └── tests-jasmine/
 ```
 
-## Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/abhipshapandey/javascript-amazon-project.git
-```
-
-### 2. Open the project
-
-```bash
-cd javascript-amazon-project
-```
-
-### 3. Run the application
-
-Open the project in Visual Studio Code and run `amazon.html` using the Live Server extension.
-
-### 4. Explore the website
-
-You can browse products, add items to your cart, proceed to checkout, place demo orders, and explore the order tracking functionality.
-
-**Note:** The project uses the SuperSimpleDev external backend for product data and demo order placement. An internet connection is required for these features. Cart and order information are stored locally in the browser. This is a learning project and does not process real payments.
-
 ## What I Learned
 
 Through this project, I practised:
@@ -134,9 +110,3 @@ Through this project, I practised:
 - Fetch API and working with external data.
 - Local Storage.
 - Git and GitHub for version control.
-
-## Author
-
-**Abhipsha Pandey**
-
-GitHub: [@abhipshapandey](https://github.com/abhipshapandey)
